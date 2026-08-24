@@ -1,12 +1,17 @@
+import 'dotenv/config'
 // use express 
-const express = require('express');
+import express from 'express';
 const app = express();
+import connectDB from "./config/db.js";
 
 const PORT = process.env.PORT || 5000;
-app.get('/',(req,res)=>{
-    res.send('Hello World!');
-});
 
-app.listen(PORT,()=>{
-    console.log(`server is running in PORT ${PORT}`);
-})
+
+async function startServer() {
+  await connectDB();
+  app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+}
+startServer().catch((error) => {
+  console.error("Startup failed", error);
+  process.exit(1);
+});
