@@ -1,11 +1,10 @@
 import 'dotenv/config'
-// use express 
 import express from 'express';
+import connectDB from "./src/config/db.js";
+
 const app = express();
-import connectDB from "./config/db.js";
 
 const PORT = process.env.PORT || 5000;
-
 
 async function startServer() {
   await connectDB();
